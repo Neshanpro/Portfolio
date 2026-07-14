@@ -10,18 +10,13 @@ const TechIcon = ({ model }) => {
     const isMobile = useMediaQuery({ query: '(max-width: 768px)' })
 
     useEffect(() => {
-        if (model.name === "Interactive Developer" && scene?.scene) {
-            console.log("Attempting to change color for Interactive Developer")
+        if (scene?.scene) {
             scene.scene.traverse((child) => {
-                console.log("Child name:", child.name, "isMesh:", child.isMesh)
                 if (child.isMesh) {
-                    console.log("Changing material for:", child.name)
-                    // Handle both single material and material arrays
                     const materials = Array.isArray(child.material) ? child.material : [child.material]
 
                     materials.forEach((mat) => {
                         if (mat) {
-                            // Clear any existing textures so color shows through
                             mat.map = null
                             mat.emissiveMap = null
                             mat.color?.set('#ffffff')

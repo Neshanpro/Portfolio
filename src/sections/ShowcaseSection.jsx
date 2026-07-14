@@ -1,74 +1,60 @@
-import { useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-
-gsap.registerPlugin(ScrollTrigger);
+import TitleHeader from "../components/TitleHeader.jsx";
+import { projectCards } from "../constants/index.js";
 
 const ShowcaseSection = () => {
-    const sectionRef = useRef(null);
-    const project1Ref = useRef(null);
-    const project2Ref = useRef(null);
-    const project3Ref = useRef(null);
-
-    useGSAP(() => {
-        const projects = [project1Ref.current, project2Ref.current, project3Ref.current];
-
-        projects.forEach((card, index) => {
-            gsap.fromTo(card, {
-                opacity: 0,
-                y: 50
-            }, {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                delay: 0.3 * (index + 1),
-                scrollTrigger: {
-                    trigger: card,
-                    start: "top bottom-=100",
-                    toggleActions: "play none none reverse"
-                }
-            });
-        })
-        gsap.fromTo(
-            sectionRef.current,
-            { opacity: 0 },
-            { opacity: 1, duration: 1.5 });
-    }, []);
-
     return (
-        <section id="projects" ref={sectionRef} className="app-showcase">
-            <div className="w-full">
-                <div className="showcaselayout">
-                    {/* Left Section */}
-                    <div className="first-project-wrapper" ref={project1Ref}>
-                        <div className="image-wrapper">
-                            <img src="/images/project1.png" alt="Showcase" />
-                        </div>
-                        <div className="text-details">
-                            <h2>Project 1</h2>
-                            <p className="text-white-50 md:text-xl">Description of Project 1</p>
-                        </div>
+        <section id="projects" className="section-pad">
+            <div className="page-shell">
+                <TitleHeader title="Selected delivery that proves the cloud focus" sub="Projects" />
+
+                <div className="mt-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div className="space-y-6">
+                        {projectCards.map((project) => (
+                            <article key={project.title} className="glass-panel rounded-3xl p-6 md:p-8">
+                                <p className="text-xs uppercase tracking-[0.3em] text-cyan-200/80">{project.eyebrow}</p>
+                                <h3 className="mt-3 text-2xl font-semibold text-white md:text-3xl">{project.title}</h3>
+                                <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">{project.summary}</p>
+
+                                <div className="mt-5 flex flex-wrap gap-2">
+                                    {project.tags.map((tag) => (
+                                        <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-slate-200">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <ul className="mt-6 grid gap-3 text-sm leading-6 text-slate-300 md:grid-cols-3">
+                                    {project.bullets.map((bullet) => (
+                                        <li key={bullet} className="rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+                                            {bullet}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
                     </div>
 
-                    {/* Right Section */}
-                    <div className="project-list-wrapper overflow-hidden">
-                        <div className="project" ref={project2Ref}>
-                            <div className="image-wrapper bg-[#ffefdb]">
-                                <img src="/images/project2.png" alt="Project 2" />
-                            </div>
-                            <h2>Project 2</h2>
-                        </div>
+                    <aside className="glass-panel rounded-3xl p-6 md:p-8 lg:sticky lg:top-20">
+                        <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Delivery profile</p>
+                        <h3 className="mt-3 text-2xl font-semibold text-white">The work I want to be hired for</h3>
+                        <p className="mt-4 text-sm leading-7 text-slate-300">
+                            Cloud support, platform reliability, SRE-style operations, CI/CD automation, and infrastructure that is easy to reason about when something breaks.
+                        </p>
 
-                        <div className="project" ref={project3Ref}>
-                            <div className="image-wrapper bg-[#ffe7eb]">
-                                <img src="/images/project3.png" alt="Project 3" />
-                            </div>
-                            <h2>Project 3</h2>
+                        <div className="mt-6 space-y-3">
+                            {[
+                                "Incident response and root cause analysis",
+                                "Repeatable infrastructure and deployment workflows",
+                                "Monitoring, alerting, and service health visibility",
+                                "Stakeholder and vendor coordination in 24x7 environments",
+                            ].map((item) => (
+                                <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+                                    <span className="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_16px_rgba(110,231,183,0.7)]" />
+                                    <span>{item}</span>
+                                </div>
+                            ))}
                         </div>
-                    </div>
-
+                    </aside>
                 </div>
             </div>
         </section>

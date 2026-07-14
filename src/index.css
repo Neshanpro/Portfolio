@@ -1,23 +1,36 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --gradient: radial-gradient(circle, #e5e5e5 0%, #fff 100%);
+  color-scheme: dark;
 }
 
 html,
 body {
-  width: 100dvw;
+  width: 100%;
+  min-height: 100%;
   overflow-x: hidden;
-  background-color: black;
-  color: white;
+  background-color: #04070c;
+  color: #f5f7fb;
   scroll-behavior: smooth;
-  font-family: "Mona Sans", sans-serif;
-  font-size: 16px; /* Base font size increased from default 16px */
-  /* Mobile optimization */
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
   -webkit-overflow-scrolling: touch;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 85%);
+  opacity: 0.45;
 }
 
 /* Mobile scroll optimizations */
@@ -71,22 +84,23 @@ html {
 }
 
 body {
-  font-size: 18px;
+  font-size: 17px;
   overflow-x: hidden;
 }
 
 section {
-  width: 100dvw;
+  width: 100%;
 }
 
 @theme {
-  --font-sans: "Mona Sans", sans-serif;
-  --color-white-50: #d9ecff;
-  --color-black-50: #1c1c21;
-  --color-black-100: #0e0e10;
-  --color-black-200: #282732;
-  --color-blue-50: #839cb5;
-  --color-blue-100: #2d2d38;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-white-50: #e3f2ff;
+  --color-black-50: #15202b;
+  --color-black-100: #0b121a;
+  --color-black-200: #1a2733;
+  --color-blue-50: #8ab7d8;
+  --color-blue-100: #101a24;
 }
 
 @layer utilities {
@@ -95,6 +109,30 @@ section {
   }
   .flex-col-center {
     @apply flex flex-col justify-center items-center;
+  }
+
+  .page-shell {
+    @apply relative z-10 w-full px-4 md:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-20;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_20px_80px_rgba(0,0,0,0.35)];
+  }
+
+  .cloud-badge {
+    @apply inline-flex w-fit items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-100;
+  }
+
+  .section-title {
+    @apply text-4xl font-semibold tracking-tight text-white md:text-5xl xl:text-6xl;
+  }
+
+  .section-subtitle {
+    @apply max-w-3xl text-lg leading-7 text-slate-300 md:text-xl;
   }
 }
 

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-const GlowCard = ({ card, children, index }) => {
+const GlowCard = ({ card, index }) => {
 
     const cardRefs = useRef([]);
 

@@ -1,12 +1,8 @@
 const TitleHeader = ({ title, sub }) => {
     return (
-        <div className="flex flex-col items-center gap-5">
-            <div className="hero-badge">
-                <p>{sub}</p>
-            </div>
-            <div className="font-semibold md:text-5xl text-3xl text-center">
-                {title}
-            </div>
+        <div className="flex flex-col items-center gap-3 text-center">
+            <span className="cloud-badge">{sub}</span>
+            <h2 className="section-title max-w-4xl">{title}</h2>
         </div>
     )
 }

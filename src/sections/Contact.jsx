@@ -1,115 +1,62 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
-
 import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/Contact/ContactExperience.jsx";
 
 const Contact = () => {
-    const formRef = useRef(null);
-    const [loading, setLoading] = useState(false);
-    const [form, setForm] = useState({
-        name: "",
-        email: "",
-        message: "",
-    });
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setForm({ ...form, [name]: value });
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true); // Show loading state
-
-        try {
-            await emailjs.sendForm(
-                'service_v565juf',
-                'template_rnp6rpp',
-                formRef.current,
-                'kbncEDuhW62bVhQIz'
-            );
-
-            // Reset form and stop loading
-            setForm({ name: "", email: "", message: "" });
-        } catch (error) {
-            console.error("EmailJS Error:", error); // Optional: show toast
-        } finally {
-            setLoading(false); // Always stop loading, even on error
-        }
-    };
-
     return (
-        <section id="contact" className="flex-center section-padding">
-            <div className="w-full h-full md:px-10 px-5">
-                <TitleHeader
-                    title="Get in Touch – Let’s Connect"
-                    sub="💬 Have questions or ideas? Let’s talk! 🚀"
-                />
-                <div className="grid-12-cols mt-16">
-                    <div className="xl:col-span-5">
-                        <div className="flex-center card-border rounded-xl p-10">
-                            <form
-                                ref={formRef}
-                                onSubmit={handleSubmit}
-                                className="w-full flex flex-col gap-7"
-                            >
-                                <div>
-                                    <label htmlFor="name">Your name</label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        value={form.name}
-                                        onChange={handleChange}
-                                        placeholder="What’s your good name?"
-                                        required
-                                    />
-                                </div>
+        <section id="contact" className="section-pad">
+            <div className="page-shell">
+                <TitleHeader title="Open to cloud, SRE, DevOps, and support roles" sub="Contact" />
 
-                                <div>
-                                    <label htmlFor="email">Your Email</label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        value={form.email}
-                                        onChange={handleChange}
-                                        placeholder="What’s your email address?"
-                                        required
-                                    />
-                                </div>
+                <div className="mt-10 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+                    <div className="glass-panel rounded-3xl p-6 md:p-8">
+                        <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Availability</p>
+                        <h3 className="mt-3 text-3xl font-semibold text-white">Let’s talk if you need someone who can keep systems stable and teams unblocked.</h3>
+                        <p className="mt-4 text-base leading-7 text-slate-300">
+                            I’m strongest in environments that need reliability thinking, operational discipline, and practical automation rather than just feature shipping.
+                        </p>
 
-                                <div>
-                                    <label htmlFor="message">Your Message</label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        value={form.message}
-                                        onChange={handleChange}
-                                        placeholder="How can I help you?"
-                                        rows="5"
-                                        required
-                                    />
+                        <div className="mt-6 space-y-3">
+                            {[
+                                "Dublin, Ireland",
+                                "Cloud architecture and support",
+                                "Incident response, RCA, and monitoring",
+                                "CI/CD, IaC, and platform automation",
+                            ].map((item) => (
+                                <div key={item} className="rounded-2xl border border-white/10 bg-slate-950/35 px-4 py-3 text-sm text-slate-200">
+                                    {item}
                                 </div>
-
-                                <button type="submit">
-                                    <div className="cta-button group">
-                                        <div className="bg-circle" />
-                                        <p className="text">
-                                            {loading ? "Sending..." : "Send Message"}
-                                        </p>
-                                        <div className="arrow-wrapper">
-                                            <img src="/images/arrow-down.svg" alt="arrow" />
-                                        </div>
-                                    </div>
-                                </button>
-                            </form>
+                            ))}
                         </div>
                     </div>
-                    <div className="xl:col-span-7 min-h-96">
-                        <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-                            <ContactExperience />
+
+                    <div className="grid gap-6">
+                        <div className="glass-panel rounded-3xl p-6 md:p-8">
+                            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Direct contact</p>
+                            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                                <a href="mailto:neshanparvej@gmail.com" className="rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:bg-white/10">
+                                    <p className="text-sm uppercase tracking-[0.2em] text-cyan-200/80">Email</p>
+                                    <p className="mt-2 text-lg font-semibold text-white">neshanparvej@gmail.com</p>
+                                </a>
+                                <a href="https://www.linkedin.com/in/neshan-parvej/" target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:bg-white/10">
+                                    <p className="text-sm uppercase tracking-[0.2em] text-cyan-200/80">LinkedIn</p>
+                                    <p className="mt-2 text-lg font-semibold text-white">/in/neshan-parvej</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div className="glass-panel rounded-3xl p-6 md:p-8">
+                            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Role fit</p>
+                            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                                {[
+                                    "Cloud Support Engineer",
+                                    "Site Reliability Engineer",
+                                    "DevOps Engineer",
+                                    "Infrastructure / Platform Engineer",
+                                ].map((item) => (
+                                    <span key={item} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">
+                                        {item}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
